@@ -1,0 +1,5 @@
+photo,baseline,pipeline,stage
+1,no read,correct,rescued
+2,no read,no_read,no_read
+3,no read,correct,rescued
+4,correct,correct,direct

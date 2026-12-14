@@ -1,0 +1,5 @@
+image,baseline,pipeline,stage,baseline_ms,pipeline_ms
+barcodes-in-low-lights-1.jpg,exact,exact,direct,3.69,3.69
+multiple-symbologies-multiple-barcodes-11.jpg,exact,exact,direct,7.27,6.54
+barcode-with-shadow-1.jpg,no_read,no_read,no_read,27.57,512.95
+single-symbology-multiple-barcodes-8.jpg,same_payload_gs1_marker_differs,same_payload_gs1_marker_differs,direct,17.14,14.17
