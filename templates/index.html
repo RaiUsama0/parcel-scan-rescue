@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel Scan Rescue</title>
+<style>
+:root{color-scheme:light;--ink:#152531;--muted:#415760;--line:#d5e1e0;--paper:#fff;--accent:#006455;--mint:#d9f4e9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f0f5f3;font:16px/1.55 system-ui,sans-serif}
+main{max-width:960px;padding:42px 20px 60px;margin:auto}header{margin-bottom:25px;border-top:6px solid #16856d;padding-top:20px}
+.kicker{font-size:.78rem;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.02;letter-spacing:-.065em;margin:.12em 0 .22em}
+h2{font-size:1.15rem;margin:0 0 .65em}p{margin:.45em 0}header p,.note,figcaption{color:var(--muted)}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:20px;margin-top:15px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}form{margin:0}.note{font-size:.88rem}
+button{background:var(--accent);color:white;border:1px solid var(--accent);padding:9px 14px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#fff;color:var(--accent)}button:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #c47b15;outline-offset:3px}
+input{font:inherit;max-width:100%}.answer{border-left:5px solid var(--accent)}.warning{border-left-color:#a85b16}
+.status{display:inline-block;background:var(--mint);color:#15443a;padding:4px 11px;border-radius:999px;font-weight:750;font-size:.87rem}
+.warning .status{background:#faead2;color:#704009}.id{font:700 clamp(1rem,4vw,2rem)/1.3 ui-monospace,monospace;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:15px}figure{margin:0}img{display:block;width:100%;max-height:380px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#f6f8f7}
+figcaption{font-size:.86rem;margin-top:6px}.tag{font-size:.8rem;color:var(--muted);margin-top:7px}
+</style>
+</head><body><main>
+<header><div class="kicker">Computer vision · Code 128</div><h1>Parcel Scan Rescue</h1>
+<p>A second-chance scanner for labels that won’t read on the first pass.</p></header>
+<section class="card"><h2>Try a mock label</h2>
+<form class="row" method="post">
+{% for key, details in examples.items() %}<button type="submit" class="secondary" name="example" value="{{ key }}">{{ details[0] }}</button>{% endfor %}
+</form></section>
+<section class="card"><h2><label for="photo">Or upload a test photo</label></h2>
+<form class="row" method="post" enctype="multipart/form-data">
+<input type="file" id="photo" name="photo" required accept="image/jpeg,image/png"><button type="submit">Scan photo</button>
+</form><p class="note">One Code 128 label per photo. JPG or PNG, under 8 MB and up to 16 MP. Use mock labels only.</p></section>
+{% if error %}<section class="card warning" role="alert">{{ error }}</section>{% endif %}
+{% if result %}
+<section class="card answer {% if not result.value %}warning{% endif %}" aria-label="Scan result">
+{% if result.status == "direct" %}<span class="status">Read on first pass</span>
+{% elif result.status == "rescued" %}<span class="status">Recovered on second pass</span>
+{% elif result.status == "multiple" %}<span class="status">Multiple IDs found</span>
+<p>Move closer and frame one barcode, including its blank margins.</p>
+{% else %}<span class="status">Couldn’t read reliably</span>
+<p>Retake the photo straight on in even light. If the bars are still covered or damaged, check or replace the label.</p>{% endif %}
+{% if result.value %}<p class="id">{{ result.value }}</p>{% endif %}
+<p class="tag">Scan time: {{ elapsed }} ms</p>
+<div class="grid"><figure><img src="{{ original }}" alt="Photo submitted to the scanner"><figcaption>{{ title }}</figcaption></figure>
+{% if corrected %}<figure><img src="{{ corrected }}" alt="Image used to decode the recovered barcode"><figcaption>Image used for the successful retry</figcaption></figure>{% endif %}</div>
+</section>{% endif %}
+</main></body></html>
