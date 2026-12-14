@@ -1,0 +1,10 @@
+Condition        Direct  Pipeline  Wrong  No read
+clean                20        20      0        0
+perspective          11        19      0        1
+low_contrast          0         4      0       16
+glare                10        14      0        6
+blur                  3         3      0       17
+occluded              0         0      0       20
+all                  44        60      0       60
+Baseline: median 1.4 ms; p95 2.3 ms
+Pipeline: median 29.3 ms; p95 46.8 ms
